@@ -1,0 +1,39 @@
+PAC-MAN
+
+START
+Linux/macOS: ./play.sh
+Windows: double-click play.bat
+Direct command: ./pac-man config.json (Windows: pac-man.exe config.json)
+Exactly one .json configuration filename is required.
+
+CONTROLS
+Arrows or WASD: move. Escape: pause/resume.
+Up/Down and Enter: menus. Window close: exit.
+After win/loss: type up to ten ASCII letters/digits/spaces; Backspace edits;
+Enter saves; Escape skips saving. Scores are stored next to config.json.
+
+RULES
+Eat every small dot to advance. Power pellets make ghosts edible.
+Ghost contact costs one life; eaten ghosts return after a delay.
+Timeout costs a life and resets the timer. Score and lives persist across
+levels. Pause freezes simulation. Finish all levels to win.
+
+CHEATS
+Press C in the main menu to enable. F1 ghost invincibility; F2 next level;
+F3 freeze ghosts; F4 extra life; F5 faster; F6 power-up; F7 timer to 5 seconds.
+
+CONFIGURATION
+JSON supports #, // and /* */ comments outside strings. Invalid/missing values
+use defaults with a message. Unknown keys are ignored.
+Defaults: lives=3, pacgum=0 (all), points_per_pacgum=10,
+points_per_super_pacgum=50, points_per_ghost=200, seed=42,
+level_max_time=90, power_time=8, ghost_respawn_time=5, cheat_mode=false,
+highscore_filename="highscores.json".
+"level" is a list of {"width":20,"height":20} objects. Sizes: 15-60;
+10-100 levels (short lists padded). Lives: 1-99. Points/pacgum: 0-1000000.
+Seed: 1-2147483647 (first level only; later levels random).
+Level time: 10-3600 seconds. Power/respawn durations: 1-60 seconds.
+
+The fixed window is 1500x956. Run on a desktop large enough to display it.
+If this binary is incompatible with your operating system, build from source
+on that system. Assets and generator are bundled; no Python is required.
